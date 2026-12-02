@@ -3,6 +3,7 @@ name: Publish domynotes preview
 on:
   push:
     branches:
+      - main
       - arena/580fe6f6-mynote
   workflow_dispatch:
 
