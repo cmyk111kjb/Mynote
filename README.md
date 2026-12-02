@@ -17,6 +17,12 @@ Open `http://localhost:8080`. For a production bundle, run `npm run build`; prev
 
 The reusable animated subject-links component lives at `components/ui/interactive-hover-links.tsx`, the standard shadcn/ui component location. `components.json` configures shadcn aliases (`@/components`, `@/components/ui`) and the Tailwind entry at `src/tailwind.css`. This keeps generated UI components reusable and gives the shadcn CLI a predictable place to add or update them. The project uses the Vite React plugin, TypeScript, Tailwind CSS 4's Vite plugin, Motion, and lucide-react; it does not require a shadcn CLI migration for this component. To add further shadcn components later, run `npx shadcn@latest add button` (and use the same components.json aliases).
 
+## Public preview deployment
+
+A GitHub Actions workflow builds the Vite app and publishes `dist/` to GitHub Pages. The intended URL is `https://cmyk111kjb.github.io/Mynote/`. Because this repository is private, GitHub Pages must be available on the repository's plan and enabled in Settings → Pages. The workflow lives on the active feature branch; it must be merged into the default branch before GitHub Actions can publish the Pages site. Once enabled, subsequent pushes to this branch update the deployed site after merge.
+
+Before using Firebase sign-in on the Pages URL, add `cmyk111kjb.github.io` to Firebase Authentication → Settings → Authorized domains.
+
 ## Firebase setup
 
 The Firebase web app config is in `index.html`. In Firebase Console, enable **Authentication → Email/Password** and add the deployment hostname under **Authentication → Settings → Authorized domains**. The auth UI supports sign-in and account creation.
