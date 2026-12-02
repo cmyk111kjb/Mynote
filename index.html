@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>domynotes.org — handwritten study notes, made personal</title>
+  <meta name="description" content="Create personal handwritten study notes from your own handwriting. Organize revision, highlight key concepts, and choose clean paper styles." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Caveat:wght@400;500;600;700&family=Kalam:wght@300;400;700&family=Patrick+Hand&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=editorial-v1" />
+</head>
+<body>
+  <!-- Loader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <svg class="loader-scribble" viewBox="0 0 220 60" fill="none">
+        <path d="M8 42 C 30 8, 52 8, 66 34 S 104 58, 122 26 S 164 4, 184 22 S 206 40, 212 18" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <span class="loader-word">domynotes<span>.org</span></span>
+    </div>
+  </div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="#home" aria-label="domynotes.org home">
+      <span class="brand-mark">d</span>
+      <span class="brand-name">domynotes<span class="brand-tld">.org</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#examples">Examples</a>
+      <a href="#how">How it works</a>
+      <a href="#studio">Studio</a>
+    </nav>
+    <a class="btn btn-small btn-ink" href="#studio">Make my notes <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="hero-blob hero-blob-a"></div>
+      <div class="hero-blob hero-blob-b"></div>
+      <div class="hero-copy">
+        <p class="eyebrow reveal"><span class="eyebrow-dot"></span> Handwriting, on demand</p>
+        <h1 class="hero-title">
+          <span class="line reveal">Class notes.</span>
+          <span class="line reveal">In your <em>hand.</em></span>
+        </h1>
+        <p class="hero-sub reveal">Turn lectures, chapter summaries, and revision sheets into pages that feel personal. Teach domynotes your handwriting, shape your notes, and watch every line find its place.</p>
+        <div class="hero-actions reveal">
+          <a class="btn btn-primary" href="#studio">Write something <span class="btn-arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#examples"><span class="play-dot" aria-hidden="true"></span> See it in action</a>
+          <button class="btn btn-ghost btn-small" id="accountButton" type="button">Sign in</button>
+        </div>
+        <div class="hero-meta reveal">
+          <div class="avatar-stack" aria-hidden="true">
+            <span>✍️</span><span>📝</span><span>🖊️</span>
+          </div>
+          <p>No fonts to install. No robot cursive.<br /><strong>Just your own hand, digitized.</strong></p>
+        </div>
+      </div>
+
+      <div class="hero-stage reveal" aria-hidden="true">
+        <div class="tape tape-a"></div>
+        <div class="tape tape-b"></div>
+        <div class="hero-sheet">
+          <div class="hero-sheet-top">
+            <span>today's page</span>
+            <span class="hero-sheet-date" id="heroDate"></span>
+          </div>
+          <canvas id="heroCanvas" width="520" height="560"></canvas>
+          <div class="hero-pen" id="heroPen">✎</div>
+        </div>
+        <div class="ascii-sticker" aria-hidden="true"><span>FIELD NOTES / 001</span><pre> .------.
+ |  ✦   |
+ |  /\\  |
+ | /__\\ |
+ '------'</pre><b>ideas, in your ink.</b></div>
+        <div class="float-chip chip-a">100% your hand</div>
+        <div class="float-chip chip-b">↓ download as PNG</div>
+        <div class="float-note">messy is<br />a feature ♡</div>
+      </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>type it</span><i>✳</i><span>ink it</span><i>✳</i><span>love it</span><i>✳</i>
+        <span>type it</span><i>✳</i><span>ink it</span><i>✳</i><span>love it</span><i>✳</i>
+        <span>type it</span><i>✳</i><span>ink it</span><i>✳</i><span>love it</span><i>✳</i>
+      </div>
+    </div>
+
+    <!-- Examples -->
+    <section class="section examples" id="examples">
+      <div class="section-head">
+        <p class="eyebrow reveal"><span class="eyebrow-dot"></span> Before / after</p>
+        <h2 class="reveal">Same words.<br /><em>Way more you.</em></h2>
+        <p class="section-sub reveal">Watch each note flip from cold typed text into handwriting. No sliders — just a little bit of magic on a loop.</p>
+      </div>
+      <div class="examples-grid">
+        <article class="example-card reveal" data-example="0">
+          <div class="example-top"><span class="example-label">BIOLOGY · CELL DIVISION</span><span class="page-number">01 / 03</span></div>
+          <div class="example-scene">
+            <div class="typed-layer"><pre>MITOSIS
+One parent cell → two identical daughter cells.
+Same DNA in each new cell.
+
+INTERPHASE
+Cell grows and copies its DNA.
+
+PMAT — the four stages
+Prophase → Metaphase → Anaphase → Telophase
+
+CYTOKINESIS
+Cytoplasm divides. Two cells, same DNA.</pre></div>
+            <div class="hand-layer"><canvas></canvas></div>
+            <span class="scene-tag tag-typed">typed draft</span>
+            <span class="scene-tag tag-hand">in your hand</span>
+          </div>
+          <div class="example-foot"><span class="pulse-dot"></span><span class="example-status">transforming…</span></div>
+        </article>
+        <article class="example-card reveal" data-example="1">
+          <div class="example-top"><span class="example-label">WORLD HISTORY · 1914</span><span class="page-number">02 / 03</span></div>
+          <div class="example-scene">
+            <div class="typed-layer"><pre>THE ROAD TO WORLD WAR I
+MAIN CAUSES — M.A.I.N.
+Militarism · Alliances · Imperialism · Nationalism
+
+June 28, 1914
+Archduke Franz Ferdinand is assassinated in Sarajevo.
+Austria-Hungary declares war on Serbia a month later.
+
+KEY IDEA
+Long-term tensions made one event spread into war.</pre></div>
+            <div class="hand-layer"><canvas></canvas></div>
+            <span class="scene-tag tag-typed">typed draft</span>
+            <span class="scene-tag tag-hand">in your hand</span>
+          </div>
+          <div class="example-foot"><span class="pulse-dot"></span><span class="example-status">transforming…</span></div>
+        </article>
+        <article class="example-card reveal" data-example="2">
+          <div class="example-top"><span class="example-label">ALGEBRA II · QUICK REVIEW</span><span class="page-number">03 / 03</span></div>
+          <div class="example-scene">
+            <div class="typed-layer"><pre>QUADRATIC FORMULA
+For ax² + bx + c = 0:
+
+x = (−b ± √(b² − 4ac)) / 2a
+
+DISCRIMINANT
+Δ = b² − 4ac
+Δ &gt; 0: two real roots
+Δ = 0: one real root
+Δ &lt; 0: two complex roots</pre></div>
+            <div class="hand-layer"><canvas></canvas></div>
+            <span class="scene-tag tag-typed">typed draft</span>
+            <span class="scene-tag tag-hand">in your hand</span>
+          </div>
+          <div class="example-foot"><span class="pulse-dot"></span><span class="example-status">transforming…</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- How -->
+    <section class="section how" id="how">
+      <div class="section-head center">
+        <p class="eyebrow reveal"><span class="eyebrow-dot"></span> How it works</p>
+        <h2 class="reveal">Three steps to<br /><em>your own font.</em></h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <span class="step-num">01</span>
+          <div class="step-icon">✍️</div>
+          <h3>Show us your hand</h3>
+          <p>Draw a few letters on the practice pad. We learn your strokes, slants and quirks — the wobbly bits included.</p>
+        </div>
+        <div class="step-arrow reveal" aria-hidden="true">→</div>
+        <div class="step reveal">
+          <span class="step-num">02</span>
+          <div class="step-icon">⌨️</div>
+          <h3>Type your notes</h3>
+          <p>Paste a grocery list, a chapter summary, or a letter to future you. Pick paper, ink and messiness.</p>
+        </div>
+        <div class="step-arrow reveal" aria-hidden="true">→</div>
+        <div class="step reveal">
+          <span class="step-num">03</span>
+          <div class="step-icon">📄</div>
+          <h3>Watch it get written</h3>
+          <p>Your page writes itself in your handwriting, live. Download it as a PNG and print, share or stick it on the fridge.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Studio -->
+    <section class="section studio" id="studio">
+      <div class="section-head">
+        <p class="eyebrow reveal"><span class="eyebrow-dot"></span> The studio</p>
+        <h2 class="reveal">Make it <em>yours.</em></h2>
+        <p class="section-sub reveal">Train your hand, type your text, and watch the page write itself.</p>
+      </div>
+
+      <div class="studio-shell reveal">
+        <div class="studio-controls">
+          <!-- Step 1: trainer -->
+          <div class="panel trainer-panel" id="trainerPanel">
+            <div class="panel-head">
+              <span class="panel-step">Step 1</span>
+              <h3>Teach your handwriting</h3>
+              <span class="hand-status" id="handStatus">sample hand</span>
+            </div>
+            <p class="panel-hint">Draw the character below. Keep it natural — messy is good. Skip any you like.</p>
+
+            <div class="trainer-body" id="trainerBody">
+              <div class="trainer-target">
+                <span id="targetChar">a</span>
+                <span class="trainer-count" id="trainerCount">1 / 42</span>
+              </div>
+              <div class="pad-wrap">
+                <canvas id="padCanvas" width="600" height="400"></canvas>
+                <span class="pad-label">draw here</span>
+              </div>
+              <div class="trainer-progress"><span id="trainerBar"></span></div>
+              <div class="trainer-actions">
+                <button class="btn btn-tiny btn-ghost" id="undoStroke" type="button">Undo</button>
+                <button class="btn btn-tiny btn-ghost" id="clearPad" type="button">Clear</button>
+                <button class="btn btn-tiny btn-ghost" id="backChar" type="button">Back</button>
+                <button class="btn btn-tiny btn-ink" id="nextChar" type="button">Save &amp; next →</button>
+              </div>
+              <div class="trainer-skip">
+                <button class="link-btn" id="skipChar" type="button">Skip this letter</button>
+                <span>·</span>
+                <button class="link-btn" id="finishTraining" type="button">I'm done, use my hand</button>
+                <span>·</span>
+                <button class="link-btn" id="useSample" type="button">Use sample handwriting</button>
+              </div>
+            </div>
+
+            <div class="trainer-done" id="trainerDone" hidden>
+              <div class="done-badge">✓</div>
+              <div>
+                <strong id="doneTitle">Your handwriting is ready</strong>
+                <p id="doneText">Every letter you draw makes the notes more you.</p>
+              </div>
+              <button class="btn btn-tiny btn-ghost" id="retrain" type="button">Retrain</button>
+            </div>
+          </div>
+
+          <!-- Step 2: text + options -->
+          <div class="panel notes-panel">
+            <div class="panel-head">
+              <span class="panel-step">Step 2</span>
+              <h3>Write your notes</h3>
+            </div>
+            <label class="sr-only" for="noteInput">Your text</label>
+            <textarea id="noteInput" rows="6" spellcheck="false">Remember to water the plants.
+Finish the sketch for Monday.
+Call grandma — she makes everything better.</textarea>
+            <div class="text-actions">
+              <button class="link-btn" id="surpriseMe" type="button">↻ Surprise me</button>
+              <span class="char-count" id="charCount">0 characters</span>
+            </div>
+
+            <div class="format-tools" aria-label="Text formatting">
+              <button class="btn btn-tiny btn-ghost" id="boldText" type="button"><strong>B</strong> Bold selected</button>
+              <button class="btn btn-tiny btn-ghost" id="highlightText" type="button">🟨 Highlight selected</button>
+              <span>Tip: select words first; formatting is preserved on the page.</span>
+            </div>
+            <div class="options-grid">
+              <label class="opt">
+                <span>Paper</span>
+                <select id="paperStyle">
+                  <option value="lined">Lined</option>
+                  <option value="grid">Grid</option>
+                  <option value="blank">Blank</option>
+                  <option value="exam">Exam prep</option>
+                  <option value="warm">Warm study paper</option>
+                </select>
+              </label>
+              <label class="opt">
+                <span>Handwriting style</span>
+                <select id="handStyle"><option value="Caveat">Loose cursive</option><option value="Kalam">Class notes</option><option value="Patrick Hand">Neat print</option><option value="Architects Daughter">Diary style</option></select>
+              </label>
+              <label class="opt">
+                <span>Ink</span>
+                <select id="inkColor">
+                  <option value="#22304f">Midnight blue</option>
+                  <option value="#191919">Soft black</option>
+                  <option value="#2b4acb">Bright blue</option>
+                  <option value="#176b52">Forest green</option>
+                  <option value="#b3261e">Brick red</option>
+                  <option value="#7a3ea1">Purple</option>
+                </select>
+              </label>
+              <label class="opt opt-range">
+                <span>Size <output id="sizeOut">40</output></span>
+                <input type="range" id="fontSize" min="28" max="60" value="40" />
+              </label>
+              <label class="opt opt-range">
+                <span>Messiness <output id="messOut">35</output></span>
+                <input type="range" id="messiness" min="0" max="100" value="35" />
+              </label>
+            </div>
+
+            <div class="studio-actions">
+              <button class="btn btn-primary btn-full" id="generateBtn" type="button">Write my notes <span class="btn-arrow" aria-hidden="true">✎</span></button>
+              <button class="btn btn-ghost" id="downloadBtn" type="button">Download PNG ↓</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Preview -->
+        <div class="preview-wrap">
+          <div class="preview-bar">
+            <span class="preview-title">Live page</span>
+            <span class="preview-badge" id="previewBadge">sample hand</span>
+          </div>
+          <div class="preview-desk">
+            <div class="spiral" aria-hidden="true"></div>
+            <canvas id="notesCanvas" width="794" height="1000"></canvas>
+          </div>
+          <p class="preview-tip">Tip: draw more letters in Step 1 to replace the sample hand with yours.</p>
+        </div>
+      </div>
+    </section>
+    <section class="section study-focus" id="study-focus">
+      <div class="section-head center"><p class="eyebrow"><span class="eyebrow-dot"></span> Built for better study sessions</p><h2>A calmer way to<br /><em>review what matters.</em></h2><p class="section-sub">Turn your own class notes into a clean, personal study page. Keep key ideas visible and make revision feel a little more yours.</p></div>
+      <div class="focus-grid"><article class="focus-card"><span class="focus-icon">01</span><h3>Structure the lesson</h3><p>Use headings, short lines, and subject-specific examples to make your notes easier to revisit.</p></article><article class="focus-card"><span class="focus-icon">02</span><h3>Mark key concepts</h3><p>Bold important words and highlight selected terms so definitions and formulas stand out.</p></article><article class="focus-card"><span class="focus-icon">03</span><h3>Choose your paper</h3><p>Switch between lined, grid, warm, and exam-prep layouts to suit the way you study.</p></article></div>
+    </section>
+
+    <section class="section subject-explorer" id="subjects">
+      <div class="section-head"><p class="eyebrow"><span class="eyebrow-dot"></span> Start with a subject</p><h2>Make room for<br /><em>the big ideas.</em></h2><p class="section-sub">Choose a study area to jump into your note-making workspace. Hover a subject to preview the mood.</p></div>
+      <div id="interactiveSubjectsRoot"></div>
+    </section>
+
+    <section class="section plans" id="plans">
+      <div class="section-head center"><p class="eyebrow"><span class="eyebrow-dot"></span> Simple student plans</p><h2>More room for <em>what you learn.</em></h2><p class="section-sub">A note set means one complete page/set of notes, up to 2,000 words. Plans are presented here; checkout and subscription billing are not connected yet.</p></div>
+      <div class="plans-grid">
+        <article class="plan-card"><span class="plan-kicker">Try it out</span><h3>Free</h3><p class="plan-price">$0 <small>/ month</small></p><p>One note set total, up to 2,000 words.</p><ul><li>Handwriting samples</li><li>Study paper styles</li><li>Bold &amp; highlighted terms</li></ul><a class="btn btn-ghost btn-full" href="#studio">Start studying</a></article>
+        <article class="plan-card plan-featured"><span class="plan-kicker">For regular study</span><h3>Student</h3><p class="plan-price">$1 <small>/ month</small></p><p>Up to 5 note sets each day, max 2,000 words each.</p><ul><li>Everything in Free</li><li>Save your handwriting profile</li><li>Daily study-note allowance</li></ul><button class="btn btn-primary btn-full plan-unavailable" type="button">Coming soon</button></article>
+        <article class="plan-card"><span class="plan-kicker">Big exam energy</span><h3>Scholar</h3><p class="plan-price">$5 <small>/ month</small></p><p>Unlimited note sets, up to 2,000 words each.</p><ul><li>Everything in Student</li><li>Unlimited note generation</li><li>More time for every subject</li></ul><button class="btn btn-ink btn-full plan-unavailable" type="button">Coming soon</button></article>
+      </div>
+      <p class="plan-note">Paid plans are not yet purchasable. Limits and subscriptions need secure server-side billing before launch.</p>
+    </section>
+  </main>
+
+  <dialog id="authDialog" class="auth-dialog"><form method="dialog"><button class="dialog-close" aria-label="Close">×</button></form><div class="auth-mark">d</div><p class="eyebrow">Your private study desk</p><h2>Sign in to domynotes</h2><p>Save your handwriting sample and keep your notes tied to your account.</p><form id="authForm" class="auth-form"><label>Email<input id="authEmail" type="email" autocomplete="email" required placeholder="you@school.edu"></label><label>Password<input id="authPassword" type="password" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters"></label><div class="auth-actions"><button class="btn btn-ink" type="submit" id="signInBtn">Sign in</button><button class="btn btn-ghost" type="button" id="signUpBtn">Create account</button></div></form><p id="authMessage" class="auth-message" aria-live="polite">Firebase email sign-in</p><small>Authentication uses Firebase. Configure authorized domains and enable Email/Password in Firebase Console.</small></dialog>
+
+  <footer class="footer">
+    <div class="footer-brand">
+      <span class="brand-mark">d</span>
+      <span class="brand-name">domynotes<span class="brand-tld">.org</span></span>
+    </div>
+    <p>Made with ink, paper and a little bit of code.</p>
+    <a href="#home">Back to top ↑</a>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    const app = initializeApp({ apiKey: "AIzaSyBvPqdVhosd5mkyWLCyBPKWh3oK4ZMx4dQ", authDomain: "do-my-notes.firebaseapp.com", projectId: "do-my-notes", storageBucket: "do-my-notes.firebasestorage.app", messagingSenderId: "577477945986", appId: "1:577477945986:web:7f2334ea196b1fa104a29b", measurementId: "G-BDLV3X8R3W" });
+    const auth = getAuth(app);
+    window.domynotesAuth = { auth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut };
+    onAuthStateChanged(auth, user => { window.domynotesUser = user; document.dispatchEvent(new CustomEvent('domynotes-auth', { detail: user })); });
+  </script>
+  <script type="module" src="/app.js"></script>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

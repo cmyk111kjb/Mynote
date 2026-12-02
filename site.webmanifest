@@ -1,0 +1,21 @@
+{
+  "name": "domy notes .org",
+  "short_name": "domynotes",
+  "description": "Type any text and get it back as handwritten notes in your own hand.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f1330",
+  "theme_color": "#0f1330",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
