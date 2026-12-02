@@ -1,0 +1,43 @@
+{
+  "name": "mynote",
+  "version": "1.0.0",
+  "description": "A school-focused handwriting-note studio. Students can create a Firebase email/password account, choose a handwriting sample style, format key terms, and render a study page on styled paper.",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "vite --host 0.0.0.0 --port 8080",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "typecheck": "tsc --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cmyk111kjb/Mynote.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/cmyk111kjb/Mynote/issues"
+  },
+  "homepage": "https://github.com/cmyk111kjb/Mynote#readme",
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.86.0",
+    "motion": "^14.14.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  },
+  "type": "module"
+}
